@@ -1,0 +1,226 @@
+-- =========================
+-- СОЗДАНИЕ БАЗЫ ДАННЫХ: Respirator
+-- =========================
+
+-- =========================
+-- СОЗДАНИЕ РОЛЕЙ
+-- =========================
+CREATE TABLE roles (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) UNIQUE NOT NULL
+);
+
+-- =========================
+-- ПОЛЬЗОВАТЕЛИ
+-- =========================
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    role_id INTEGER REFERENCES roles(id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================
+-- КОНТРАГЕНТЫ
+-- =========================
+CREATE TABLE counterparties (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    inn VARCHAR(20),
+    kpp VARCHAR(20),
+    address TEXT,
+    phone VARCHAR(50),
+    email VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================
+-- ТОВАРЫ
+-- =========================
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    unit VARCHAR(50) NOT NULL,
+    price NUMERIC(15,2) NOT NULL CHECK (price >= 0)
+);
+
+-- =========================
+-- ДОГОВОРЫ
+-- =========================
+CREATE TABLE contracts (
+    id SERIAL PRIMARY KEY,
+    contract_number VARCHAR(50) UNIQUE NOT NULL,
+    contract_type VARCHAR(50) NOT NULL,
+    counterparty_id INTEGER REFERENCES counterparties(id),
+    created_by INTEGER REFERENCES users(id),
+    status VARCHAR(30) DEFAULT 'draft',
+    total_amount NUMERIC(15,2) DEFAULT 0,
+    vat_amount NUMERIC(15,2) DEFAULT 0,
+    total_with_vat NUMERIC(15,2) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    approved_at TIMESTAMP
+);
+
+-- =========================
+-- ПОЗИЦИИ ДОГОВОРА
+-- =========================
+CREATE TABLE contract_items (
+    id SERIAL PRIMARY KEY,
+    contract_id INTEGER REFERENCES contracts(id) ON DELETE CASCADE,
+    product_id INTEGER REFERENCES products(id),
+    quantity NUMERIC(15,3) NOT NULL CHECK (quantity > 0),
+    price NUMERIC(15,2) NOT NULL CHECK (price >= 0),
+    amount NUMERIC(15,2) NOT NULL
+);
+
+-- =========================
+-- КОММЕНТАРИИ
+-- =========================
+CREATE TABLE contract_comments (
+    id SERIAL PRIMARY KEY,
+    contract_id INTEGER REFERENCES contracts(id) ON DELETE CASCADE,
+    author_id INTEGER REFERENCES users(id),
+    comment_text TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================
+-- ЖУРНАЛ ДЕЙСТВИЙ
+-- =========================
+CREATE TABLE audit_log (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id),
+    action TEXT NOT NULL,
+    entity_type VARCHAR(50),
+    entity_id INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =====================================================
+-- ЗАПОЛНЕНИЕ ДАННЫХ
+-- =====================================================
+
+-- Роли
+INSERT INTO roles (name) VALUES
+('admin'),
+('purchase_manager'),
+('sales_manager'),
+('contract_specialist');
+
+-- Пользователи
+INSERT INTO users (username, password, role_id) VALUES
+('admin', 'admin', 1),
+('alex', '123', 2),
+('maria', '456', 2),
+('denis', '789', 3),
+('olga', '101112', 3),
+('irina', '131415', 4);
+
+-- Контрагенты
+INSERT INTO counterparties (name, inn, kpp, address, phone, email) VALUES
+('ООО ТехСнаб', '7701000001', '770101001', 'Москва, ул. Пушкина, 10', '+7 900 000 0001', 'info@techsnab.ru'),
+('ООО Альфа', '7802000002', '780201001', 'Санкт-Петербург, Лиговский 25', '+7 900 000 0002', 'sales@alpha.ru'),
+('ООО Бета', '5403000003', '540301001', 'Новосибирск, ул. Советская, 7', '+7 900 000 0003', 'office@beta.ru'),
+('ООО Гамма', '6604000004', '660401001', 'Екатеринбург, пр. Ленина, 50', '+7 900 000 0004', 'contact@gamma.ru');
+
+-- Товары
+INSERT INTO products (name, unit, price) VALUES
+('Ноутбук Lenovo ThinkPad', 'шт', 85000.00),
+('Монитор Samsung 27"', 'шт', 23000.00),
+('Принтер HP LaserJet', 'шт', 18000.00),
+('Маршрутизатор MikroTik', 'шт', 12000.00),
+('Клавиатура Logitech', 'шт', 2500.00),
+('Мышь беспроводная', 'шт', 1500.00);
+
+-- =====================================================
+-- ДОГОВОРЫ
+-- =====================================================
+
+-- 1. Черновик
+INSERT INTO contracts (
+    contract_number, contract_type, counterparty_id,
+    created_by, status,
+    total_amount, vat_amount, total_with_vat
+) VALUES (
+    'DOGOVOR-1001',
+    'sale',
+    1,
+    4,
+    'draft',
+    108000.00,
+    21600.00,
+    129600.00
+);
+
+-- 2. На согласовании
+INSERT INTO contracts (
+    contract_number, contract_type, counterparty_id,
+    created_by, status,
+    total_amount, vat_amount, total_with_vat
+) VALUES (
+    'DOGOVOR-1002',
+    'purchase',
+    2,
+    2,
+    'review',
+    46000.00,
+    9200.00,
+    55200.00
+);
+
+-- 3. Утверждён
+INSERT INTO contracts (
+    contract_number, contract_type, counterparty_id,
+    created_by, status,
+    total_amount, vat_amount, total_with_vat,
+    approved_at
+) VALUES (
+    'DOGOVOR-1003',
+    'sale',
+    3,
+    5,
+    'approved',
+    170000.00,
+    34000.00,
+    204000.00,
+    CURRENT_TIMESTAMP
+);
+
+-- =====================================================
+-- ПОЗИЦИИ ДОГОВОРОВ
+-- =====================================================
+
+-- DOGOVOR-1001
+INSERT INTO contract_items (contract_id, product_id, quantity, price, amount) VALUES
+(1, 1, 1, 85000.00, 85000.00),
+(1, 5, 4, 2500.00, 10000.00),
+(1, 6, 8, 1500.00, 12000.00);
+
+-- DOGOVOR-1002
+INSERT INTO contract_items (contract_id, product_id, quantity, price, amount) VALUES
+(2, 3, 2, 18000.00, 36000.00),
+(2, 4, 1, 12000.00, 12000.00);
+
+-- DOGOVOR-1003
+INSERT INTO contract_items (contract_id, product_id, quantity, price, amount) VALUES
+(3, 1, 2, 85000.00, 170000.00);
+
+-- =====================================================
+-- КОММЕНТАРИИ
+-- =====================================================
+
+INSERT INTO contract_comments (contract_id, author_id, comment_text) VALUES
+(2, 6, 'Проверьте срок поставки.'),
+(2, 6, 'Необходимо уточнить реквизиты поставщика.');
+
+-- =====================================================
+-- ЖУРНАЛ ДЕЙСТВИЙ
+-- =====================================================
+
+INSERT INTO audit_log (user_id, action, entity_type, entity_id) VALUES
+(4, 'Создание договора', 'contract', 1),
+(2, 'Создание договора', 'contract', 2),
+(5, 'Создание договора', 'contract', 3),
+(6, 'Возврат на доработку', 'contract', 2),
+(6, 'Утверждение договора', 'contract', 3);

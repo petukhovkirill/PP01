@@ -1,0 +1,111 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.2.2 Chrome/134.0.6998.178 Electron/35.1.2 Safari/537.36" version="26.2.2">
+  <diagram name="Страница — 1" id="AD6qieApljo-4Hebck1j">
+    <mxGraphModel dx="1428" dy="2018" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="org-edge-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="org-header" target="org-dept-managers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="-974" />
+              <mxPoint x="84" y="-974" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="org-edge-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="org-header" target="org-dept-contract">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="-974" />
+              <mxPoint x="330" y="-974" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="org-edge-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="org-header" target="org-dept-legal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="-974" />
+              <mxPoint x="530" y="-974" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="org-edge-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="org-header" target="org-dept-it">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="-974" />
+              <mxPoint x="683" y="-974" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="org-header" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Генеральный директор&lt;/div&gt;АО «НПП «Респиратор»&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="-1057" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="org-dept-managers" value="Отдел менеджеров" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="21" y="-956" width="125" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="org-edge-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="org-dept-contract" target="org-staff-contract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="org-dept-contract" value="Договорный отдел" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="-956" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="org-staff-contract" value="Специалист договорного отдела" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="-866" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="org-edge-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="org-dept-legal" target="org-staff-legal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="org-dept-legal" value="Технический отдел" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="-956" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="org-staff-legal" value="Инженер" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="-866" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="org-edge-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="org-dept-it" target="org-staff-it-admin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="653" y="-836" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="org-edge-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="org-dept-it" target="org-staff-it-prog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="653" y="-756" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="org-dept-it" value="Отдел ИТ" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="623" y="-956" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="org-staff-it-admin" value="Системный администратор" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="686" y="-866" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="org-staff-it-prog" value="Программист" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="686" y="-786" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vwSLl_1Pm3P8KNS-_Egd-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="vwSLl_1Pm3P8KNS-_Egd-27">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="-836" />
+            </Array>
+            <mxPoint x="80" y="-896" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vwSLl_1Pm3P8KNS-_Egd-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="vwSLl_1Pm3P8KNS-_Egd-28">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="-756" />
+            </Array>
+            <mxPoint x="80" y="-896" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vwSLl_1Pm3P8KNS-_Egd-27" value="Менеджер по закупкам" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="109" y="-866" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vwSLl_1Pm3P8KNS-_Egd-28" value="Менеджер по продажам" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="109" y="-786" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
